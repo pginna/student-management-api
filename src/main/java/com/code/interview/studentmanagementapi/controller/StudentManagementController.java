@@ -6,8 +6,11 @@ import com.code.interview.studentmanagementapi.repository.CourseRepository;
 import com.code.interview.studentmanagementapi.repository.StudentRepository;
 import com.code.interview.studentmanagementapi.service.CourseService;
 import com.code.interview.studentmanagementapi.service.StudentService;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -17,6 +20,7 @@ import java.util.Map;
 @RestController
 @CrossOrigin
 @RequestMapping("api/v1/")
+@Validated
 public class StudentManagementController {
     @Autowired
     private StudentService studentService;
@@ -33,13 +37,13 @@ public class StudentManagementController {
 
     // create student rest api
     @PostMapping("/students")
-    public void createStudent(@RequestBody Student student) {
+    public void createStudent(@Valid @RequestBody Student student) {
          studentService.saveStudent(student);
     }
 
     // get  student by Id
     @GetMapping("/students/{studentId}")
-    public ResponseEntity<Student> getStudentById(@PathVariable int studentId){
+    public ResponseEntity<Student> getStudentById(@PathVariable @Min(1) int studentId){
         Student student =  studentService.findStudentById(studentId);
         return ResponseEntity.ok(student);
     }

@@ -1,15 +1,13 @@
 package com.code.interview.studentmanagementapi.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.ToString;
-
-import java.util.HashSet;
-import java.util.Set;
 
 
 @Entity
@@ -19,7 +17,7 @@ import java.util.Set;
 @NoArgsConstructor
 //@JsonIgnoreProperties("courses")
 public class Student {
-
+    private static final String US_PHONE_NUMBER_REGEX = "^(?:\\+?1[-.\\s]?)?\\(?\\d{3}\\)?[-.\\s]?\\d{3}[-.\\s]?\\d{4}$";
     // Columns
 
     @Id
@@ -27,23 +25,19 @@ public class Student {
     @Column(name = "id")
     private int id;
 
+
+    @NotBlank(message = "Name is required")
     @Column(name = "name")
     private String name ;
 
-    // Relations
-//
-//  @ManyToMany
-//    @JoinTable(name = "student_course",
-//            joinColumns = @JoinColumn(name = "student_id"),
-//            inverseJoinColumns = @JoinColumn(name = "course_id")
-//    )
-//
-//    private Set<Course> courses = new HashSet<>();
-//
-//    // Helper Functions
-//
-//    public void assignCourse(Course course){
-//        courses.add(course);
-//    }
+    @Email(message = "Must be a valid email")
+    @NotBlank(message = "Email cannot be empty")
+    @Column(name = "email")
+    private String email ;
+
+    @Pattern(regexp = US_PHONE_NUMBER_REGEX,message  = "Invalid phone number")
+    @Column(name = "phone")
+    private String phone ;
+
 
 }

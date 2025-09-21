@@ -45,7 +45,7 @@ class StudentServiceImplTest {
     @Test
     void findStudentById() {
         // Given
-        Student student = new Student(1, "Jane");
+        Student student = new Student(1, "Jane","test@email.com","111-2222-3333");
         when(studentRepository.findById(1)).thenReturn(Optional.of(student));
         Student found = studentService.findStudentById(1);
         assertThat(found.getName()).isEqualTo("Jane");

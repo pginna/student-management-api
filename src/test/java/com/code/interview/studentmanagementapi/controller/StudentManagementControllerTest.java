@@ -33,7 +33,7 @@ class StudentManagementControllerTest {
     @Test
     void getAllStudents() throws Exception {
         // Given
-        Student student = new Student(1, "Test");
+        Student student = new Student(1, "Test","test@email.com","111-2222-3333");
         when(studentService.findStudentById(anyInt())).thenReturn(student);
 
         mockMvc.perform(get("/api/v1/students/1"))
